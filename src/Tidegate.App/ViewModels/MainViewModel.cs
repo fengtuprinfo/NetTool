@@ -104,6 +104,12 @@ public partial class MainViewModel : ViewModelBase
     private string _totalUploadText = "0 B/s";
 
     [ObservableProperty]
+    private double[] _totalDownloadSeries = [];
+
+    [ObservableProperty]
+    private double[] _totalUploadSeries = [];
+
+    [ObservableProperty]
     private string _sortDescription = "";
 
     [ObservableProperty]
@@ -149,7 +155,10 @@ public partial class MainViewModel : ViewModelBase
     private string _uploadCapText = "";
 
     [ObservableProperty]
-    private string _planPreview = "還沒有規則預覽。";
+    [NotifyPropertyChangedFor(nameof(HasPlanPreview))]
+    private string _planPreview = "";
+
+    public bool HasPlanPreview => PlanPreview.Length > 0;
 
     [ObservableProperty]
     private bool _isBusy;
@@ -466,6 +475,8 @@ public partial class MainViewModel : ViewModelBase
                 await Dispatcher.UIThread.InvokeAsync(() =>
                 {
                     Publish(_board.Ingest(sample, processes, at));
+                    TotalDownloadSeries = _board.TotalHistory.Select(point => point.DownloadBytesPerSecond).ToArray();
+                    TotalUploadSeries = _board.TotalHistory.Select(point => point.UploadBytesPerSecond).ToArray();
                     if (string.IsNullOrWhiteSpace(StatusMessage) || StatusMessage.StartsWith("正在讀取", StringComparison.Ordinal))
                         StatusMessage = "外部流量觀測中。";
                 });

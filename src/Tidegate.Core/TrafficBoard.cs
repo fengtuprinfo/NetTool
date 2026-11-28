@@ -5,6 +5,8 @@ public sealed class TrafficBoard
     public const int HistoryLength = 60;
 
     private readonly LimitCatalog _limits;
+    private readonly Queue<RatePoint> _totalHistory = new(HistoryLength);
+    private RatePoint _latestTotal;
     private readonly Dictionary<string, Queue<RatePoint>> _history = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int[]> _pids = new(StringComparer.Ordinal);
     private IReadOnlyList<ProcessTraffic>? _previous;
@@ -24,6 +26,8 @@ public sealed class TrafficBoard
     public string Search { get; private set; } = "";
 
     public bool HideIdle { get; private set; }
+
+    public IReadOnlyCollection<RatePoint> TotalHistory => _totalHistory;
 
     public TrafficBoardState Ingest(
         IReadOnlyList<ProcessTraffic> sample,
@@ -100,6 +104,13 @@ public sealed class TrafficBoard
 
     private void Remember(IReadOnlyList<AppChannel> channels)
     {
+        _latestTotal = new RatePoint(
+            channels.Sum(channel => channel.DownloadBytesPerSecond),
+            channels.Sum(channel => channel.UploadBytesPerSecond));
+        if (_totalHistory.Count == HistoryLength)
+            _totalHistory.Dequeue();
+        _totalHistory.Enqueue(_latestTotal);
+
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var channel in channels)
         {
@@ -156,8 +167,8 @@ public sealed class TrafficBoard
 
         return new TrafficBoardState(
             rows,
-            _channels.Sum(channel => channel.DownloadBytesPerSecond),
-            _channels.Sum(channel => channel.UploadBytesPerSecond),
+            _latestTotal.DownloadBytesPerSecond,
+            _latestTotal.UploadBytesPerSecond,
             Sort,
             _hasSample);
     }

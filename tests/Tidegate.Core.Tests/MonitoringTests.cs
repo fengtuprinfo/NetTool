@@ -182,6 +182,28 @@ public class MonitoringTests
         Assert.Equal(["YoutubeOrBilibiliMP3Converter"], byChildName.Rows.Select(item => item.Name));
     }
 
+    [Fact]
+    public void Overview_keeps_the_last_sixty_samples_even_when_all_rows_are_filtered()
+    {
+        var board = new TrafficBoard(new LimitCatalog());
+        var processes = new Dictionary<int, ProcessEntry>();
+        board.WithSearch("no match");
+        long counter = 0;
+        for (var second = 0; second <= TrafficBoard.HistoryLength + 1; second++)
+        {
+            counter += second;
+            board.Ingest([new ProcessTraffic("browser", 1, counter, counter * 2)],
+                processes, DateTimeOffset.UnixEpoch.AddSeconds(second));
+        }
+
+        var filtered = board.WithHideIdle(false);
+        Assert.Empty(filtered.Rows);
+        Assert.Equal(TrafficBoard.HistoryLength, board.TotalHistory.Count);
+        Assert.Equal(new RatePoint(2, 4), board.TotalHistory.First());
+        Assert.Equal(new RatePoint(filtered.TotalDownloadBytesPerSecond, filtered.TotalUploadBytesPerSecond),
+            board.TotalHistory.Last());
+    }
+
     [Theory]
     [InlineData(0, "0 B/s")]
     [InlineData(100, "100 B/s")]

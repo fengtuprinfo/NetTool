@@ -1,17 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Tidegate.Core;
 
 namespace Tidegate.App.Controls;
 
 public class DualSparkline : Control
 {
-    private static readonly IPen DownloadPen = new Pen(new SolidColorBrush(Color.Parse("#3DDC97")), 2);
-    private static readonly IPen UploadPen = new Pen(new SolidColorBrush(Color.Parse("#F0A36B")), 2);
-    private static readonly IPen DownloadCapPen = new Pen(new SolidColorBrush(Color.Parse("#3DDC97")), 1, DashStyle.Dash);
-    private static readonly IPen UploadCapPen = new Pen(new SolidColorBrush(Color.Parse("#F0A36B")), 1, DashStyle.Dash);
-    private static readonly IPen GridPen = new Pen(new SolidColorBrush(Color.Parse("#2A3830")), 1);
-
     public static readonly StyledProperty<double[]?> DownloadProperty =
         AvaloniaProperty.Register<DualSparkline, double[]?>(nameof(Download));
 
@@ -64,7 +59,17 @@ public class DualSparkline : Control
         if (bounds.Width < 2 || bounds.Height < 2)
             return;
 
-        context.DrawLine(GridPen, new Point(0, bounds.Height - 1), new Point(bounds.Width, bounds.Height - 1));
+        var gridPen = ChartPen("ChartGridPen");
+        for (var row = 0; row <= 2; row++)
+        {
+            var y = 1 + row * (bounds.Height - 2) / 2;
+            context.DrawLine(gridPen, new Point(0, y), new Point(bounds.Width, y));
+        }
+        for (var column = 0; column <= 6; column++)
+        {
+            var x = 1 + column * (bounds.Width - 2) / 6;
+            context.DrawLine(gridPen, new Point(x, 0), new Point(x, bounds.Height));
+        }
         var download = Download ?? [];
         var upload = Upload ?? [];
         var max = 1d;
@@ -77,11 +82,13 @@ public class DualSparkline : Control
         if (UploadCap > 0)
             max = Math.Max(max, UploadCap);
 
-        DrawCap(context, bounds, DownloadCap, max, DownloadCapPen);
-        DrawCap(context, bounds, UploadCap, max, UploadCapPen);
-        DrawSeries(context, bounds, download, max, DownloadPen);
-        DrawSeries(context, bounds, upload, max, UploadPen);
+        DrawCap(context, bounds, DownloadCap, max, ChartPen("DownloadCapPen"));
+        DrawCap(context, bounds, UploadCap, max, ChartPen("UploadCapPen"));
+        DrawSeries(context, bounds, download, max, ChartPen("DownloadPen"));
+        DrawSeries(context, bounds, upload, max, ChartPen("UploadPen"));
     }
+
+    private IPen ChartPen(string name) => (IPen)this.FindResource(name)!;
 
     private static void DrawCap(DrawingContext context, Rect bounds, double cap, double max, IPen pen)
     {
@@ -101,7 +108,7 @@ public class DualSparkline : Control
         {
             for (var index = 0; index < series.Length; index++)
             {
-                var x = index * (bounds.Width / (series.Length - 1));
+                var x = bounds.Right - (series.Length - 1 - index) * bounds.Width / (TrafficBoard.HistoryLength - 1);
                 var point = new Point(x, Y(bounds, series[index], max));
                 if (index == 0)
                     figure.BeginFigure(point, false);

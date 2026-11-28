@@ -1,120 +1,116 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="Tidegate.App.App"
              xmlns:local="using:Tidegate.App"
-             Name="潮閘 Tidegate"
-             RequestedThemeVariant="Dark">
+             x:Class="Tidegate.App.App"
+             Name="潮閘 Tidegate" RequestedThemeVariant="Light">
     <Application.DataTemplates>
-        <local:ViewLocator />
+        <local:ViewLocator/>
     </Application.DataTemplates>
 
+    <Application.Resources>
+        <Color x:Key="AccentColor">#1859BB</Color>
+        <SolidColorBrush x:Key="CanvasBrush" Color="#EFF4F8"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="InsetBrush" Color="#F4F8FB"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#CFDCE6"/>
+        <SolidColorBrush x:Key="InkBrush" Color="#172C40"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#4D6274"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+        <SolidColorBrush x:Key="SelectionBrush" Color="#E4EFFF"/>
+        <SolidColorBrush x:Key="DownloadBrush" Color="#006E87"/>
+        <SolidColorBrush x:Key="UploadBrush" Color="#7645A5"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#875119"/>
+        <SolidColorBrush x:Key="WarningFillBrush" Color="#FFF4DF"/>
+        <FontFamily x:Key="NumberFont">Menlo, Consolas, monospace</FontFamily>
+        <Pen x:Key="ChartGridPen" Brush="{StaticResource LineBrush}" Thickness="1"/>
+        <Pen x:Key="DownloadPen" Brush="{StaticResource DownloadBrush}" Thickness="2"/>
+        <Pen x:Key="UploadPen" Brush="{StaticResource UploadBrush}" Thickness="2"/>
+        <Pen x:Key="DownloadCapPen" Brush="{StaticResource DownloadBrush}" Thickness="1" DashStyle="{x:Static DashStyle.Dash}"/>
+        <Pen x:Key="UploadCapPen" Brush="{StaticResource UploadBrush}" Thickness="1" DashStyle="{x:Static DashStyle.Dash}"/>
+    </Application.Resources>
+
     <Application.Styles>
-        <FluentTheme />
-        <Style Selector="Button.mode">
-            <Setter Property="Background" Value="#1C2621"/>
-            <Setter Property="Foreground" Value="#E7F0EA"/>
-            <Setter Property="Padding" Value="14,7"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#31443A"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Border Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="999"
-                            Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="Center"
-                                          Content="{TemplateBinding Content}"
-                                          Foreground="{TemplateBinding Foreground}"/>
-                    </Border>
-                </ControlTemplate>
-            </Setter>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Light" Accent="{StaticResource AccentColor}"/>
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="PingFang TC, Microsoft JhengHei UI, Segoe UI, sans-serif"/>
+            <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+            <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
         </Style>
-        <Style Selector="Button.mode.selected">
-            <Setter Property="Background" Value="#D6F26A"/>
-            <Setter Property="Foreground" Value="#172016"/>
-            <Setter Property="BorderBrush" Value="#D6F26A"/>
-        </Style>
-        <Style Selector="Button.mode:pointerover">
-            <Setter Property="Background" Value="#294036"/>
-        </Style>
-        <Style Selector="Button.mode.selected:pointerover">
-            <Setter Property="Background" Value="#E4F78C"/>
-        </Style>
-        <Style Selector="Button.mode.column">
-            <Setter Property="Padding" Value="8,4"/>
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="#8FA399"/>
-        </Style>
-        <Style Selector="Button.mode.column.selected">
-            <Setter Property="Foreground" Value="#172016"/>
-            <Setter Property="Background" Value="#D6F26A"/>
-        </Style>
-        <Style Selector="Button.action">
-            <Setter Property="Background" Value="#D6F26A"/>
-            <Setter Property="Foreground" Value="#172016"/>
-            <Setter Property="Padding" Value="14,8"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Border Background="{TemplateBinding Background}"
-                            CornerRadius="10"
-                            Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"
-                                          Content="{TemplateBinding Content}"
-                                          Foreground="{TemplateBinding Foreground}"/>
-                    </Border>
-                </ControlTemplate>
-            </Setter>
-        </Style>
-        <Style Selector="Button.action:disabled">
-            <Setter Property="Opacity" Value="0.45"/>
-        </Style>
-        <Style Selector="Button.quiet">
-            <Setter Property="Background" Value="#24312A"/>
-            <Setter Property="Foreground" Value="#E7F0EA"/>
-            <Setter Property="Padding" Value="14,8"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Border Background="{TemplateBinding Background}"
-                            CornerRadius="10"
-                            Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"
-                                          Content="{TemplateBinding Content}"
-                                          Foreground="{TemplateBinding Foreground}"/>
-                    </Border>
-                </ControlTemplate>
-            </Setter>
-        </Style>
-        <Style Selector="TextBlock.cap">
-            <Setter Property="Foreground" Value="#8FA399"/>
-        </Style>
-        <Style Selector="TextBlock.cap.capped">
-            <Setter Property="Foreground" Value="#D6F26A"/>
-        </Style>
-        <Style Selector="TextBlock.ratio">
-            <Setter Property="Foreground" Value="#3DDC97"/>
-        </Style>
-        <Style Selector="TextBlock.ratio.out">
-            <Setter Property="Foreground" Value="#F0A36B"/>
-        </Style>
-        <Style Selector="TextBox.field">
-            <Setter Property="Background" Value="#101614"/>
-            <Setter Property="Foreground" Value="#E7F0EA"/>
-            <Setter Property="BorderBrush" Value="#31443A"/>
+        <Style Selector="Border.surface">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="10"/>
-            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+        <Style Selector="TextBlock.heading">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBlock.caption">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.number">
+            <Setter Property="FontFamily" Value="{StaticResource NumberFont}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="TextBlock.metric">
+            <Setter Property="FontSize" Value="29"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBlock.download, TextBlock.ratio">
+            <Setter Property="Foreground" Value="{StaticResource DownloadBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.upload">
+            <Setter Property="Foreground" Value="{StaticResource UploadBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.ratio.out">
+            <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.secondary">
+            <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="Background" Value="{StaticResource InsetBrush}"/>
+        </Style>
+        <Style Selector="Button.column">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="5,3"/>
+            <Setter Property="MinHeight" Value="28"/>
+        </Style>
+        <Style Selector="Button.column.selected">
+            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Background" Value="{StaticResource SelectionBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+        </Style>
+        <Style Selector="ListBox.channels ListBoxItem">
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="ListBox.channels ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource SelectionBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.cap.capped">
+            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
     </Application.Styles>
 </Application>

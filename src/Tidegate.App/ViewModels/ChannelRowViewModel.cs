@@ -72,7 +72,7 @@ public partial class ChannelRowViewModel : ViewModelBase
             parts.Add("↓ " + RateText.Format(download));
         if (snapshot.UploadCapBytesPerSecond is double upload)
             parts.Add("↑ " + RateText.Format(upload));
-        return string.Join("   ", parts);
+        return string.Join(Environment.NewLine, parts);
     }
 
     private static string DescribePids(IReadOnlyList<int> processIds)

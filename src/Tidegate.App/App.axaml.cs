@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Tidegate.App.ViewModels;
@@ -37,11 +38,12 @@ public partial class App : Application
                 store,
                 limits,
                 () => desktop.Shutdown());
+            desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = new MainWindow
             {
                 DataContext = _viewModel,
             };
-            desktop.ShutdownRequested += (_, _) => _viewModel.Stop();
+            desktop.Exit += (_, _) => _viewModel.Stop();
             _viewModel.Start();
         }
 
